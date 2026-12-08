@@ -1,0 +1,15 @@
+flowchart TB
+    subgraph Desktop[Python Desktop - PySide6]
+        V[Qt Widgets and QTableView] --> C[Controllers and Qt presentation models]
+        C --> W[Worker threads and DTOs]
+        W --> S[Services and permission policies]
+        S --> U[UnitOfWork]
+        U --> R[Repositories]
+        R --> M[SQLAlchemy models and session]
+        S --> Q[qrcode and OpenCV adapters]
+        S --> E[ReportLab and Matplotlib adapters]
+    end
+    M --> D[pyodbc and ODBC Driver 18 TLS]
+    D --> DB[(Microsoft SQL Server)]
+    CFG[Environment settings] --> U
+    S --> L[Redacted audit and application logs]

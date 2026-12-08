@@ -1,0 +1,13 @@
+flowchart TD
+ A[Participant event and basket RequestKey] --> B[Begin transaction lock event]
+ B --> C[SQL time and expire stale holds]
+ C --> D{Key exists with same basket?}
+ D -- Yes --> E[Return existing registration]
+ D -- No --> F[Validate window types quotas and event capacity]
+ F --> G[Insert Pending header details history]
+ G --> H{Total zero?}
+ H -- Yes --> I[Confirm and issue unique slots]
+ H -- No --> J[Create Pending payment and expiry]
+ I --> K[Commit]
+ J --> K
+ F -- Error --> L[Rollback whole basket]

@@ -1,0 +1,8 @@
+flowchart TD
+ A[Authenticated event staff] --> B[ETM1 format]
+ B --> C[SHA256 raw bytes]
+ C --> D[Current SQL hash lookup]
+ D --> E[Event status window registration payment]
+ E --> F{Existing check-in?}
+ F -->|Yes| G[ALREADY_CHECKED_IN]
+ F -->|No| H[VALID preview only]

@@ -1,0 +1,22 @@
+{
+  "parser": "mermaid",
+  "version": "11.17.2",
+  "results": [
+    {
+      "file": "atomic_checkin.mmd",
+      "status": "Passed"
+    },
+    {
+      "file": "qr_scanning.mmd",
+      "status": "Passed"
+    },
+    {
+      "file": "report_generation.mmd",
+      "status": "Passed"
+    },
+    {
+      "file": "ticket_verification.mmd",
+      "status": "Passed"
+    }
+  ]
+}

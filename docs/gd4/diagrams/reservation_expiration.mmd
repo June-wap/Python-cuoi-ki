@@ -1,0 +1,10 @@
+flowchart TD
+ A[Timer CLI or workflow cleanup] --> B[Read expired Pending event candidates]
+ B --> C[Each event new transaction and event lock]
+ C --> D[Read SQL UTC clock after lock]
+ D --> E{Still Pending and ExpiresAt reached?}
+ E -- No --> F[No change]
+ E -- Yes --> G[Expired registration Failed pending payments history audit]
+ G --> H[Commit release commitment quantity]
+ F --> H
+ H --> I[Available recalculated from Pending and Confirmed only]

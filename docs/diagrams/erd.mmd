@@ -1,0 +1,127 @@
+erDiagram
+    Users ||--o{ Events : owns
+    Users ||--o{ EventOrganizers : assigned
+    Events ||--o{ EventOrganizers : has
+    Events ||--o{ TicketTypes : offers
+    Users ||--o{ Registrations : places
+    Events ||--o{ Registrations : receives
+    Registrations ||--o{ RegistrationDetails : contains
+    TicketTypes ||--o{ RegistrationDetails : selected_in
+    RegistrationDetails ||--o{ Tickets : issues
+    Registrations ||--o{ Payments : has_attempts
+    Users ||--o{ Payments : confirms
+    Tickets ||--o| CheckIns : accepted_once
+    Users ||--o{ CheckIns : operates
+    Events ||--o{ CheckIns : scopes
+    Registrations ||--o{ RegistrationStatusHistory : tracks
+    Users ||--o{ RegistrationStatusHistory : changes
+    Users ||--o{ AuditLogs : acts
+    Events ||--o{ AuditLogs : context
+    Users {
+        bigint UserId PK
+        nvarchar Email
+        nvarchar DisplayName
+        nvarchar PasswordHash
+        nvarchar Role
+        bit IsActive
+    }
+    Events {
+        bigint EventId PK
+        nvarchar EventCode
+        nvarchar Title
+        nvarchar Description
+        nvarchar Venue
+        nvarchar OrganizerName
+        bigint OwnerId FK
+        datetime2 StartsAt
+        datetime2 EndsAt
+        datetime2 RegistrationOpensAt
+        datetime2 RegistrationClosesAt
+        int Capacity
+        nvarchar Status
+    }
+    EventOrganizers {
+        bigint EventOrganizerId PK
+        bigint EventId FK
+        bigint UserId FK
+    }
+    TicketTypes {
+        bigint TicketTypeId PK
+        bigint EventId FK
+        nvarchar Name
+        decimal Price
+        int Quota
+        datetime2 SalesOpensAt
+        datetime2 SalesClosesAt
+        bit IsActive
+    }
+    Registrations {
+        bigint RegistrationId PK
+        uniqueidentifier RegistrationCode
+        uniqueidentifier RequestKey
+        bigint UserId FK
+        bigint EventId FK
+        nvarchar Status
+        decimal TotalAmount
+        datetime2 ExpiresAt
+        datetime2 ConfirmedAt
+    }
+    RegistrationDetails {
+        bigint RegistrationDetailId PK
+        bigint RegistrationId FK
+        bigint EventId FK
+        bigint TicketTypeId FK
+        int Quantity
+        decimal UnitPrice
+    }
+    Tickets {
+        bigint TicketId PK
+        bigint RegistrationDetailId FK
+        bigint EventId FK
+        bigint TicketTypeId FK
+        int DetailQuantity
+        int Ordinal
+        uniqueidentifier TicketCode
+        binary QRTokenHash
+        nvarchar Status
+        datetime2 IssuedAt
+    }
+    Payments {
+        bigint PaymentId PK
+        bigint RegistrationId FK
+        uniqueidentifier AttemptKey
+        decimal Amount
+        nvarchar Currency
+        nvarchar Status
+        nvarchar Method
+        nvarchar Reference
+        bigint ConfirmedBy FK
+        datetime2 PaidAt
+        datetime2 RefundedAt
+    }
+    CheckIns {
+        bigint CheckInId PK
+        bigint TicketId FK
+        bigint EventId FK
+        bigint CheckedInBy FK
+        datetime2 CheckedInAt
+        nvarchar DeviceName
+    }
+    RegistrationStatusHistory {
+        bigint HistoryId PK
+        bigint RegistrationId FK
+        nvarchar FromStatus
+        nvarchar ToStatus
+        bigint ChangedBy FK
+        nvarchar Reason
+    }
+    AuditLogs {
+        bigint AuditLogId PK
+        bigint ActorId FK
+        bigint EventId FK
+        nvarchar Action
+        nvarchar Outcome
+        uniqueidentifier CorrelationId
+        bigint EntityId
+        nvarchar ReasonCode
+    }

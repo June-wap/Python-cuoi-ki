@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "database": "ETM_Test_GD5GUI_12f1d1b9b8",
+  "python": {
+    "status": "PASS",
+    "login": true,
+    "qr_verify": true,
+    "atomic_checkin": true,
+    "duplicate_rejected": true,
+    "history": true,
+    "reports": true,
+    "excel_pdf": true,
+    "logout": true,
+    "frozen": false
+  },
+  "exe": {
+    "status": "PASS",
+    "login": true,
+    "qr_verify": true,
+    "atomic_checkin": true,
+    "duplicate_rejected": true,
+    "history": true,
+    "reports": true,
+    "excel_pdf": true,
+    "logout": true,
+    "frozen": true
+  },
+  "exe_diagnostics": "PASS",
+  "exe_missing_driver": "PASS",
+  "external_test_directory": "C:\\Users\\GIGABU~1\\AppData\\Local\\Temp\\ETM_GD5_EXE_ilxab5z1",
+  "external_config_removed": true,
+  "distribution_contains_credentials": false,
+  "persistence_after_restart": true,
+  "counts": [
+    2,
+    3,
+    2
+  ],
+  "schema": {
+    "status": "PASS",
+    "core_tables": 11,
+    "extension_tables": 3,
+    "migration": "001_event_catalogs"
+  },
+  "physical_camera": {
+    "device_index": 0,
+    "opened": true,
+    "frame_read": true,
+    "real_qr_scan": "NOT RUN",
+    "reason": "No physical operator-held QR acceptance performed; image and synthetic-frame decode tested separately"
+  }
+}

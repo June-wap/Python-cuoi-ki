@@ -1,0 +1,27 @@
+{
+  "recordCount": 11,
+  "truncated": false,
+  "metadata": {
+    "revision": "bpkagn",
+    "target": {
+      "id": "wb/vrpwbd",
+      "beforeLines": 0,
+      "afterLines": 0
+    },
+    "kind": {
+      "requested": "workbook,sheet,table",
+      "tokens": [
+        "workbook",
+        "sheet",
+        "table"
+      ]
+    },
+    "include": {
+      "tokens": []
+    },
+    "exclude": {
+      "tokens": []
+    },
+    "notices": []
+  }
+}

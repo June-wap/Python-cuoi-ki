@@ -1,0 +1,10 @@
+flowchart TD
+ A[Confirmed free or full Paid] --> B[Event transaction lock]
+ B --> C[Read immutable details and existing slots]
+ C --> D{Slot missing?}
+ D -- No --> E[Keep existing ticket code and hash]
+ D -- Yes --> F[UUID code random token and SHA256 hash]
+ F --> G[Insert ticket with unique slot and composite FK bound]
+ G --> C
+ E --> H[Commit then cache new raw token only in RAM]
+ H --> I[Authorized current hash preview QR PNG or PDF]

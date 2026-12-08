@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "executed_at": "2026-11-16T16:51:25.751274+00:00",
+  "schema": {
+    "status": "PASS",
+    "core_tables": 11,
+    "extension_tables": 3,
+    "migration": "001_event_catalogs"
+  },
+  "required_documents": 12,
+  "secret_scan": {
+    "status": "PASS",
+    "files_checked": 136,
+    "secrets_found": false
+  }
+}

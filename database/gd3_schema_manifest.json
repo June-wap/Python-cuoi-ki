@@ -1,0 +1,205 @@
+{
+  "Categories": {
+    "columns": [
+      [
+        "CategoryId",
+        "BIGINT IDENTITY(1,1)",
+        false,
+        null,
+        "GD3 extension"
+      ],
+      [
+        "Name",
+        "NVARCHAR(100)",
+        false,
+        null,
+        "GD3 extension"
+      ],
+      [
+        "Description",
+        "NVARCHAR(1000)",
+        true,
+        null,
+        "GD3 extension"
+      ],
+      [
+        "IsActive",
+        "BIT",
+        false,
+        "1",
+        "GD3 extension"
+      ],
+      [
+        "CreatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "GD3 extension"
+      ],
+      [
+        "UpdatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "GD3 extension"
+      ],
+      [
+        "RowVersion",
+        "ROWVERSION",
+        false,
+        null,
+        "GD3 extension"
+      ]
+    ],
+    "constraints": [
+      "CONSTRAINT CK_Categories_Name CHECK (LEN(LTRIM(RTRIM(Name))) > 0)",
+      "CONSTRAINT UQ_Categories_Name UNIQUE (Name)"
+    ],
+    "indexes": []
+  },
+  "Venues": {
+    "columns": [
+      [
+        "VenueId",
+        "BIGINT IDENTITY(1,1)",
+        false,
+        null,
+        "GD3 extension"
+      ],
+      [
+        "Name",
+        "NVARCHAR(150)",
+        false,
+        null,
+        "GD3 extension"
+      ],
+      [
+        "Address",
+        "NVARCHAR(300)",
+        false,
+        null,
+        "GD3 extension"
+      ],
+      [
+        "Capacity",
+        "INT",
+        false,
+        null,
+        "GD3 extension"
+      ],
+      [
+        "Description",
+        "NVARCHAR(1000)",
+        true,
+        null,
+        "GD3 extension"
+      ],
+      [
+        "IsActive",
+        "BIT",
+        false,
+        "1",
+        "GD3 extension"
+      ],
+      [
+        "CreatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "GD3 extension"
+      ],
+      [
+        "UpdatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "GD3 extension"
+      ],
+      [
+        "RowVersion",
+        "ROWVERSION",
+        false,
+        null,
+        "GD3 extension"
+      ]
+    ],
+    "constraints": [
+      "CONSTRAINT CK_Venues_Address CHECK (LEN(LTRIM(RTRIM(Address))) > 0)",
+      "CONSTRAINT CK_Venues_Capacity CHECK (Capacity > 0)",
+      "CONSTRAINT CK_Venues_Name CHECK (LEN(LTRIM(RTRIM(Name))) > 0)",
+      "CONSTRAINT UQ_Venues_Name UNIQUE (Name)"
+    ],
+    "indexes": []
+  },
+  "EventCatalogLinks": {
+    "columns": [
+      [
+        "EventCatalogLinkId",
+        "BIGINT IDENTITY(1,1)",
+        false,
+        null,
+        "GD3 extension"
+      ],
+      [
+        "EventId",
+        "BIGINT",
+        false,
+        null,
+        "GD3 extension"
+      ],
+      [
+        "CategoryId",
+        "BIGINT",
+        false,
+        null,
+        "GD3 extension"
+      ],
+      [
+        "VenueId",
+        "BIGINT",
+        false,
+        null,
+        "GD3 extension"
+      ],
+      [
+        "CreatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "GD3 extension"
+      ],
+      [
+        "UpdatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "GD3 extension"
+      ],
+      [
+        "RowVersion",
+        "ROWVERSION",
+        false,
+        null,
+        "GD3 extension"
+      ]
+    ],
+    "constraints": [
+      "CONSTRAINT FK_EventCatalogLinks_Category FOREIGN KEY (CategoryId) REFERENCES dbo.Categories(CategoryId)",
+      "CONSTRAINT FK_EventCatalogLinks_Event FOREIGN KEY (EventId) REFERENCES dbo.Events(EventId)",
+      "CONSTRAINT FK_EventCatalogLinks_Venue FOREIGN KEY (VenueId) REFERENCES dbo.Venues(VenueId)",
+      "CONSTRAINT UQ_EventCatalogLinks_Event UNIQUE (EventId)"
+    ],
+    "indexes": [
+      [
+        "IX_EventCatalogLinks_Category",
+        "CategoryId, EventId",
+        ""
+      ],
+      [
+        "IX_EventCatalogLinks_Venue",
+        "VenueId, EventId",
+        ""
+      ]
+    ]
+  }
+}

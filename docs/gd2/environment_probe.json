@@ -1,0 +1,14 @@
+{
+  "odbc_drivers": [
+    "SQL Server",
+    "Oracle in OraDB21Home1",
+    "Microsoft Access Driver (*.mdb, *.accdb)",
+    "Microsoft Excel Driver (*.xls, *.xlsx, *.xlsm, *.xlsb)",
+    "Microsoft Access Text Driver (*.txt, *.csv)"
+  ],
+  "configured_driver_available": false,
+  "localhost_tcp_1433_reachable": null,
+  "tcp_status": "Inconclusive: WinSock 10035; does not establish instance availability",
+  "tcp_result": 10035,
+  "sql_server_execution": "Not Run - ODBC Driver 18 unavailable; named instance not confirmed"
+}

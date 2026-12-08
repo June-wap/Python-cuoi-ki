@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "test_database": "ETM_Test_GUI_a8b626b5f033",
+  "sql_server_real": true,
+  "login": true,
+  "main_window": true,
+  "dashboard": true,
+  "user_list": true,
+  "user_create": true,
+  "user_update": true,
+  "logout": true,
+  "token_revoked": true,
+  "native_qt": true
+}

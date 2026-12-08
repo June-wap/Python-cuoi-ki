@@ -1,0 +1,10 @@
+flowchart TD
+ A[Session plus filters] --> B[SQL role and event scope]
+ B --> C[Independent fact aggregates]
+ C --> D[Current eligible denominator]
+ C --> E[PaidAt receipts minus RefundedAt refunds]
+ D --> F[Snapshot DTO]
+ E --> F
+ F --> G[Qt KPIs and Matplotlib]
+ F --> H[Typed OOXML or Unicode PDF]
+ H --> I[Safe atomic output]

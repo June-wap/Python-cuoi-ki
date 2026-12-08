@@ -1,0 +1,475 @@
+{
+  "executed_at": "2026-11-16T22:35:19+07:00",
+  "passed": 92,
+  "failed": 0,
+  "skipped": 0,
+  "not_run": 0,
+  "persistence": "PASS",
+  "native_gui": "PASS",
+  "schema": {
+    "tables_verified": 11,
+    "status": "Passed"
+  },
+  "tests": [
+    {
+      "name": "test_sa_secret_is_shared_without_duplicate_password",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_conflicting_sa_secrets_are_rejected",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_environment_secret_overrides_dotenv",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_odbc_errors_are_classified_without_leaking_details[[28000] Login failed 18456 secret-value-DB_AUTH_FAILED]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_odbc_errors_are_classified_without_leaking_details[SSL Provider certificate secret-value-DB_TLS_ERROR]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_odbc_errors_are_classified_without_leaking_details[08001 TCP Provider secret-value-DB_NOT_READY]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_odbc_errors_are_classified_without_leaking_details[IM002 secret-value-DRIVER_MISSING]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_odbc_errors_are_classified_without_leaking_details[4060 secret-value-DB_NOT_INITIALIZED]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_master_readiness_closes_connection",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_readiness_missing_driver_is_actionable",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_catalog_preserves_lengths_and_datetime_scale",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_compose_and_setup_preserve_storage_and_local_binding",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_admin_count_and_assignment_queries_use_valid_tsql",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_real_admin_bootstrap_user_management_auth_and_rbac",
+      "group": "SQL integration/concurrency",
+      "status": "PASS"
+    },
+    {
+      "name": "test_real_event_assignments_and_participant_dashboard_isolation",
+      "group": "SQL integration/concurrency",
+      "status": "PASS"
+    },
+    {
+      "name": "test_config_defaults_and_environment_precedence",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_reject_unsafe_config[values0]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_reject_unsafe_config[values1]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_reject_unsafe_config[values2]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_reject_unsafe_config[values3]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_reject_unsafe_config[values4]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_odbc_escapes_and_settings_repr_hides_secrets",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_invalid_boolean_rejected",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_orm_matches_manifest_and_fk_constraints",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_every_model_compiles_for_sql_server",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_go_split_handles_strings_comments_and_unicode",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_existing_sql_all_batches_are_readable",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_uow_success_owns_begin_and_close",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_uow_failure_rolls_back_via_transaction_context[error0-None]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_uow_failure_rolls_back_via_transaction_context[error1-DB_UNAVAILABLE]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_uow_failure_rolls_back_via_transaction_context[error2-DATA_CONFLICT]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_connection_driver_missing_is_safe",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_password_hash_and_invalid_hash",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_login_success_after_audit_commit",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_invalid_login_never_creates_session[True-True-wrong]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_invalid_login_never_creates_session[True-False-unit-test-password-only]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_invalid_login_never_creates_session[False-False-wrong]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_logout_and_expiry",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_logout_revoked_even_if_audit_database_fails",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_throttle_five_attempts",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_admin_permission_rechecked_from_database[ADMINISTRATOR-True]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_admin_permission_rechecked_from_database[ORGANIZER-False]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_admin_permission_rechecked_from_database[PARTICIPANT-False]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_disabled_user_revokes_existing_session",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_event_organizers_scope[ADMINISTRATOR-False-False-True]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_event_organizers_scope[ORGANIZER-True-False-True]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_event_organizers_scope[ORGANIZER-False-True-True]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_event_organizers_scope[ORGANIZER-False-False-False]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_event_organizers_scope[PARTICIPANT-True-True-False]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_user_validation_and_forbidden_service_call",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_user_create_hash_and_dto_redaction",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_user_update_guards[last_admin-LAST_ADMIN]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_user_update_guards[stale-STALE_DATA]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_user_update_guards[owner-OWNER_TRANSFER_REQUIRED]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_dashboard_scope_query_is_role_specific[ADMINISTRATOR-IS NOT NULL]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_dashboard_scope_query_is_role_specific[ORGANIZER-EventOrganizers]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_dashboard_scope_query_is_role_specific[PARTICIPANT-Registrations]",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_dashboard_uses_fact_queries_and_no_example_metrics",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_dashboard_denies_missing_session_before_query",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_payment_foundation_disallows_terminal_state_reactivation",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_successful_user_edit_enable_disable_and_revoke",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_bootstrap_admin_hashes_and_rejects_existing_admin",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_cli_help_and_production_config_failure",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_sql_server_normalized_checks_match_original_contract",
+      "group": "Unit",
+      "status": "PASS"
+    },
+    {
+      "name": "test_login_initialization_and_input_validation",
+      "group": "GUI offscreen",
+      "status": "PASS"
+    },
+    {
+      "name": "test_shell_role_sensitive_navigation[ADMINISTRATOR-True]",
+      "group": "GUI offscreen",
+      "status": "PASS"
+    },
+    {
+      "name": "test_shell_role_sensitive_navigation[ORGANIZER-False]",
+      "group": "GUI offscreen",
+      "status": "PASS"
+    },
+    {
+      "name": "test_shell_role_sensitive_navigation[PARTICIPANT-False]",
+      "group": "GUI offscreen",
+      "status": "PASS"
+    },
+    {
+      "name": "test_user_dialog_rejects_bad_email_and_short_password",
+      "group": "GUI offscreen",
+      "status": "PASS"
+    },
+    {
+      "name": "test_worker_delivers_callback_on_gui_thread",
+      "group": "GUI offscreen",
+      "status": "PASS"
+    },
+    {
+      "name": "test_real_worker_login_signals_and_dashboard_update",
+      "group": "GUI offscreen",
+      "status": "PASS"
+    },
+    {
+      "name": "test_connectivity_and_catalog",
+      "group": "SQL integration/concurrency",
+      "status": "PASS"
+    },
+    {
+      "name": "test_bootstrap_twice",
+      "group": "SQL integration/concurrency",
+      "status": "PASS"
+    },
+    {
+      "name": "test_real_transaction_rollback",
+      "group": "SQL integration/concurrency",
+      "status": "PASS"
+    },
+    {
+      "name": "test_auth_and_dashboard_real_queries",
+      "group": "SQL integration/concurrency",
+      "status": "PASS"
+    },
+    {
+      "name": "test_event_lock_serializes_two_connections",
+      "group": "SQL integration/concurrency",
+      "status": "PASS"
+    },
+    {
+      "name": "test_admin_mutex_is_transaction_scoped",
+      "group": "SQL integration/concurrency",
+      "status": "PASS"
+    },
+    {
+      "name": "test_all_tables_columns_and_constraints_match_contract",
+      "group": "GD1 static",
+      "status": "PASS"
+    },
+    {
+      "name": "test_diagrams_have_expected_types",
+      "group": "GD1 static",
+      "status": "PASS"
+    },
+    {
+      "name": "test_dictionary_and_erd_cover_all_schema_entities",
+      "group": "GD1 static",
+      "status": "PASS"
+    },
+    {
+      "name": "test_document_relative_links_resolve",
+      "group": "GD1 static",
+      "status": "PASS"
+    },
+    {
+      "name": "test_foreign_keys_reference_existing_candidate_keys_in_order",
+      "group": "GD1 static",
+      "status": "PASS"
+    },
+    {
+      "name": "test_indexes_and_safe_bootstrap",
+      "group": "GD1 static",
+      "status": "PASS"
+    },
+    {
+      "name": "test_issuance_and_event_integrity_are_declarative",
+      "group": "GD1 static",
+      "status": "PASS"
+    },
+    {
+      "name": "test_money_and_time_types_and_stable_ids",
+      "group": "GD1 static",
+      "status": "PASS"
+    },
+    {
+      "name": "test_nine_modules_have_all_requested_fields",
+      "group": "GD1 static",
+      "status": "PASS"
+    },
+    {
+      "name": "test_python_source_compiles",
+      "group": "GD1 static",
+      "status": "PASS"
+    },
+    {
+      "name": "test_required_deliverables_are_nonempty",
+      "group": "GD1 static",
+      "status": "PASS"
+    },
+    {
+      "name": "test_stack_and_package_scaffold",
+      "group": "GD1 static",
+      "status": "PASS"
+    },
+    {
+      "name": "test_test_plan_traces_every_module",
+      "group": "GD1 static",
+      "status": "PASS"
+    },
+    {
+      "name": "test_transaction_examples_rollback_and_are_opt_in",
+      "group": "GD1 static",
+      "status": "PASS"
+    },
+    {
+      "name": "test_use_cases_roles_and_screen_specs",
+      "group": "GD1 static",
+      "status": "PASS"
+    }
+  ]
+}

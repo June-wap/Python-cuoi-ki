@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "native_gui": true,
+  "real_sql_server": true,
+  "test_database": "ETM_Test_GD3GUI_45933f23dd",
+  "category_create_search": true,
+  "venue_create_filter": true,
+  "event_create_edit_publish_detail_filter": true,
+  "ticket_type_create_edit_deactivate": true,
+  "logout": true,
+  "persistence_after_restart": true,
+  "schema": {
+    "status": "PASS",
+    "core_tables": 11,
+    "extension_tables": 3,
+    "migration": "001_event_catalogs"
+  }
+}

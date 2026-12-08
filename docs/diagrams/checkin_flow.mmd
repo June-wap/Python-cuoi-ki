@@ -1,0 +1,18 @@
+flowchart TD
+    A[Choose event and scan ETM1 token] --> B{Valid prefix and 64 hex?}
+    B -- No --> REJ[Reject and audit without raw token]
+    B -- Yes --> C[Hash raw bytes and lookup ticket context]
+    C --> D[Begin transaction and lock event then registration then ticket]
+    D --> E{Actor scope and event window valid?}
+    E -- No --> R[Rollback]
+    E -- Yes --> F{Hash current and correct event?}
+    F -- No --> R
+    F -- Yes --> G{Confirmed and free or fully Paid?}
+    G -- No --> R
+    G -- Yes --> H{Ticket Active and no CheckIns?}
+    H -- No --> R
+    H -- Yes --> I[Insert unique CheckIns and set Used]
+    I --> J[Audit success and commit]
+    J --> K[Show Accepted]
+    I -- SQL error --> R
+    R --> REJ

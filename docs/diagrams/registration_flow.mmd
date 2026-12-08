@@ -1,0 +1,19 @@
+flowchart TD
+    A[Participant selects event and basket] --> B[Validate active user and request key]
+    B --> C[Begin transaction and lock event]
+    C --> D{Request key exists?}
+    D -- Yes --> D1{Same payload?}
+    D1 -- Yes --> DONE[Return existing registration]
+    D1 -- No --> ROLLBACK[Rollback and show reason]
+    D -- No --> F[Expire old holds and validate sales window]
+    F --> G[Lock types and calculate commitments]
+    G --> H{Capacity and quota enough?}
+    H -- No --> ROLLBACK
+    H -- Yes --> I[Insert Pending header details and history]
+    I --> J{Total equals zero?}
+    J -- Yes --> K[Confirm and issue all tickets atomically]
+    J -- No --> L[Keep Pending with 15 minute expiry]
+    K --> M[Commit]
+    L --> M
+    M --> N[Display result and optional PDF]
+    C -. Any database error .-> ROLLBACK

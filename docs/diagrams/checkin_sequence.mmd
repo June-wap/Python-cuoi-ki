@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor O as Organizer
+    participant UI as CheckInPage
+    participant S as CheckInService
+    participant DB as SQL Server
+    O->>UI: Select event and scan token
+    UI->>S: CheckInCommand
+    S->>S: Parse and hash raw token bytes
+    S->>DB: Lookup context then BEGIN TRAN
+    S->>DB: Lock event then registration then ticket
+    S->>DB: Reread token scope status payment window
+    alt Valid and unused
+        S->>DB: INSERT CheckIns with unique TicketId
+        S->>DB: UPDATE ticket Used and audit
+        S->>DB: COMMIT
+        S-->>UI: Accepted
+    else Duplicate wrong event cancelled or unpaid
+        S->>DB: ROLLBACK
+        S->>DB: Separate audit transaction without raw token
+        S-->>UI: Rejected with reason code
+    end
+    UI-->>O: Display result text and icon

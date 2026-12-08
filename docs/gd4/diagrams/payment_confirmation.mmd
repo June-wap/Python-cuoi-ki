@@ -1,0 +1,11 @@
+flowchart TD
+ A[Admin or assigned Organizer confirms manually] --> B[Lock event recheck scope payment and registration]
+ B --> C{Hold expired by SQL time?}
+ C -- Yes --> D[Expire registration fail Pending payments]
+ D --> E[Commit expiry then reject late confirmation]
+ C -- No --> F[Validate full trusted snapshot amount]
+ F --> G[Mark Paid with actor and time]
+ G --> H[Confirm registration issue all slots history audit]
+ H --> I[Commit]
+ F -- Error --> J[Rollback]
+ H -- Error --> J

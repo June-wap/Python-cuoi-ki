@@ -1,0 +1,22 @@
+{
+  "parser": "mermaid",
+  "version": "11.17.2",
+  "results": [
+    {
+      "file": "payment_confirmation.mmd",
+      "status": "Passed"
+    },
+    {
+      "file": "registration.mmd",
+      "status": "Passed"
+    },
+    {
+      "file": "reservation_expiration.mmd",
+      "status": "Passed"
+    },
+    {
+      "file": "ticket_issuance.mmd",
+      "status": "Passed"
+    }
+  ]
+}

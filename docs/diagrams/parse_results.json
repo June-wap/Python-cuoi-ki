@@ -1,0 +1,38 @@
+{
+  "parser": "mermaid",
+  "version": "11.17.2",
+  "results": [
+    {
+      "file": "architecture.mmd",
+      "status": "Passed"
+    },
+    {
+      "file": "checkin_flow.mmd",
+      "status": "Passed"
+    },
+    {
+      "file": "checkin_sequence.mmd",
+      "status": "Passed"
+    },
+    {
+      "file": "erd.mmd",
+      "status": "Passed"
+    },
+    {
+      "file": "registration_flow.mmd",
+      "status": "Passed"
+    },
+    {
+      "file": "registration_sequence.mmd",
+      "status": "Passed"
+    },
+    {
+      "file": "ticket_generation_flow.mmd",
+      "status": "Passed"
+    },
+    {
+      "file": "use_case.mmd",
+      "status": "Passed"
+    }
+  ]
+}

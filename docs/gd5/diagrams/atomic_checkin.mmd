@@ -1,0 +1,14 @@
+sequenceDiagram
+ participant UI
+ participant Service
+ participant SQL
+ UI->>Service: Confirm event and opaque QR
+ Service->>SQL: Begin and event UPDLOCK HOLDLOCK
+ Service->>SQL: Reread current hash eligibility and existing check-in
+ alt Eligible
+ Service->>SQL: Insert CheckIns plus Used plus audit
+ SQL-->>Service: Commit
+ Service-->>UI: CHECKED_IN
+ else Already used or ineligible
+ Service-->>UI: Rejected result
+ end

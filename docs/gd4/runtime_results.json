@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "database": "ETM_Test_GD4GUI_dc71d844fe",
+  "native_registration_free_paid": true,
+  "native_manual_payment": true,
+  "native_qr_rotation": true,
+  "pdf_export": true,
+  "file_picker_stub_only": true,
+  "sample_pdf_invalidated_by_cancellation": true,
+  "native_cancellation_logout": true,
+  "persistence_after_restart": true,
+  "schema": {
+    "status": "PASS",
+    "core_tables": 11,
+    "extension_tables": 3,
+    "migration": "001_event_catalogs"
+  }
+}

@@ -1,0 +1,9 @@
+flowchart TD
+ A[Camera QThread] --> B[OpenCV decode]
+ B --> C[Pause repeated scans]
+ C --> D[GUI signal]
+ D --> E[Dispatcher SQL verify]
+ E --> F[Show result only]
+ F --> G[Operator confirms]
+ G --> H[Atomic check-in]
+ A --> I[finally release device]

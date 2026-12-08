@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "database": "EventTicketManagementDB",
+  "container": "eventticket_sqlserver",
+  "image_id": "sha256:4525e3efac9f3e241cb003bb2ff2a82818b502f37e12049d788b1a9fa7e13b7f",
+  "audit_record_id": 1,
+  "committed_before_restart": true,
+  "visible_after_restart": true,
+  "volume": "eventticketmanagement_sqlserver_data",
+  "destructive_actions": false
+}

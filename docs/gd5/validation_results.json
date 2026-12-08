@@ -1,0 +1,882 @@
+{
+  "summary": {
+    "executed_at": "2026-11-16T17:26:47.257556+00:00",
+    "pytest": {
+      "passed": 216,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 0
+    },
+    "baseline": 188,
+    "operational_passed": 5,
+    "operational_not_run": 1,
+    "physical_qr_camera": "NOT RUN",
+    "runtime": "PASS"
+  },
+  "tests": [
+    {
+      "name": "tests.gd2.test_docker_config.test_sa_secret_is_shared_without_duplicate_password",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_docker_config.test_conflicting_sa_secrets_are_rejected",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_docker_config.test_environment_secret_overrides_dotenv",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_docker_config.test_odbc_errors_are_classified_without_leaking_details[[28000] Login failed 18456 secret-value-DB_AUTH_FAILED]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_docker_config.test_odbc_errors_are_classified_without_leaking_details[SSL Provider certificate secret-value-DB_TLS_ERROR]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_docker_config.test_odbc_errors_are_classified_without_leaking_details[08001 TCP Provider secret-value-DB_NOT_READY]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_docker_config.test_odbc_errors_are_classified_without_leaking_details[IM002 secret-value-DRIVER_MISSING]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_docker_config.test_odbc_errors_are_classified_without_leaking_details[4060 secret-value-DB_NOT_INITIALIZED]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_docker_config.test_master_readiness_closes_connection",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_docker_config.test_readiness_missing_driver_is_actionable",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_docker_config.test_catalog_preserves_lengths_and_datetime_scale",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_docker_config.test_compose_and_setup_preserve_storage_and_local_binding",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_docker_config.test_admin_count_and_assignment_queries_use_valid_tsql",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_docker_sql.test_real_admin_bootstrap_user_management_auth_and_rbac",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_docker_sql.test_real_event_assignments_and_participant_dashboard_isolation",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_config_defaults_and_environment_precedence",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_reject_unsafe_config[values0]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_reject_unsafe_config[values1]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_reject_unsafe_config[values2]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_reject_unsafe_config[values3]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_reject_unsafe_config[values4]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_odbc_escapes_and_settings_repr_hides_secrets",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_invalid_boolean_rejected",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_orm_matches_manifest_and_fk_constraints",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_every_model_compiles_for_sql_server",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_go_split_handles_strings_comments_and_unicode",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_existing_sql_all_batches_are_readable",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_uow_success_owns_begin_and_close",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_uow_failure_rolls_back_via_transaction_context[error0-None]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_uow_failure_rolls_back_via_transaction_context[error1-DB_UNAVAILABLE]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_uow_failure_rolls_back_via_transaction_context[error2-DATA_CONFLICT]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_connection_driver_missing_is_safe",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_password_hash_and_invalid_hash",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_login_success_after_audit_commit",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_invalid_login_never_creates_session[True-True-wrong]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_invalid_login_never_creates_session[True-False-unit-test-password-only]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_invalid_login_never_creates_session[False-False-wrong]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_logout_and_expiry",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_logout_revoked_even_if_audit_database_fails",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_throttle_five_attempts",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_admin_permission_rechecked_from_database[ADMINISTRATOR-True]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_admin_permission_rechecked_from_database[ORGANIZER-False]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_admin_permission_rechecked_from_database[PARTICIPANT-False]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_disabled_user_revokes_existing_session",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_event_organizers_scope[ADMINISTRATOR-False-False-True]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_event_organizers_scope[ORGANIZER-True-False-True]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_event_organizers_scope[ORGANIZER-False-True-True]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_event_organizers_scope[ORGANIZER-False-False-False]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_event_organizers_scope[PARTICIPANT-True-True-False]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_user_validation_and_forbidden_service_call",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_user_create_hash_and_dto_redaction",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_user_update_guards[last_admin-LAST_ADMIN]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_user_update_guards[stale-STALE_DATA]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_user_update_guards[owner-OWNER_TRANSFER_REQUIRED]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_dashboard_scope_query_is_role_specific[ADMINISTRATOR-IS NOT NULL]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_dashboard_scope_query_is_role_specific[ORGANIZER-EventOrganizers]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_dashboard_scope_query_is_role_specific[PARTICIPANT-Registrations]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_dashboard_uses_fact_queries_and_no_example_metrics",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_dashboard_denies_missing_session_before_query",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_payment_foundation_disallows_terminal_state_reactivation",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_successful_user_edit_enable_disable_and_revoke",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_bootstrap_admin_hashes_and_rejects_existing_admin",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_cli_help_and_production_config_failure",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_foundation.test_sql_server_normalized_checks_match_original_contract",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_gui.test_login_initialization_and_input_validation",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_gui.test_shell_role_sensitive_navigation[ADMINISTRATOR-True]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_gui.test_shell_role_sensitive_navigation[ORGANIZER-False]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_gui.test_shell_role_sensitive_navigation[PARTICIPANT-False]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_gui.test_user_dialog_rejects_bad_email_and_short_password",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_gui.test_worker_delivers_callback_on_gui_thread",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_gui.test_real_worker_login_signals_and_dashboard_update",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_sql_server.test_connectivity_and_catalog",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_sql_server.test_bootstrap_twice",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_sql_server.test_real_transaction_rollback",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_sql_server.test_auth_and_dashboard_real_queries",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_sql_server.test_event_lock_serializes_two_connections",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd2.test_sql_server.test_admin_mutex_is_transaction_scoped",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_gd3_gui.test_category_and_venue_dialog_validation",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_gd3_gui.test_event_dialog_timezone_and_required_catalogs",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_gd3_gui.test_free_type_price_zero_is_editable_without_float",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_gd3_gui.test_datetime_roundtrip_does_not_apply_host_timezone_twice",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_gd3_gui.test_new_navigation_reuses_mainwindow_and_retains_gd2[ADMINISTRATOR-True]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_gd3_gui.test_new_navigation_reuses_mainwindow_and_retains_gd2[ORGANIZER-True]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_gd3_gui.test_new_navigation_reuses_mainwindow_and_retains_gd2[PARTICIPANT-False]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_gd3_gui.test_event_page_filters_and_service_refresh_contract",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_gd3_gui.test_participant_event_actions_are_disabled",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_migration_repeatability_and_legacy_compatibility",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_category_crud_unicode_unique_and_soft_deactivation",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_catalog_write_permissions_and_missing_session",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_venue_validation_references_and_capacity",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_event_create_edit_detail_filters_and_stale_version",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_event_owner_assigned_scope_and_participant_restrictions",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_event_status_workflow_publish_requires_type",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_invalid_event_data_rejected_without_partial_insert[change0]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_invalid_event_data_rejected_without_partial_insert[change1]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_invalid_event_data_rejected_without_partial_insert[change2]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_invalid_event_data_rejected_without_partial_insert[change3]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_invalid_event_data_rejected_without_partial_insert[change4]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_event_time_and_venue_validation_and_duplicate_code",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_ticket_type_decimal_unique_scope_quota_and_deactivate",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_committed_registration_blocks_unsafe_changes_and_price_is_snapshot",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_extension_fk_unique_and_referenced_delete_are_enforced_by_sql",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_real_transaction_rollback_if_audit_fails",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_real_event_pagination_and_private_visibility",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_concurrent_ticket_type_increases_cannot_exceed_capacity[0]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_concurrent_ticket_type_increases_cannot_exceed_capacity[1]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_services_sql.test_concurrent_ticket_type_increases_cannot_exceed_capacity[2]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_category_name_validation[]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_category_name_validation[   ]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_category_name_validation[value2]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_category_name_validation[None]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_consistent_name_normalization",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_capacity_is_positive_int32[0]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_capacity_is_positive_int32[-1]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_capacity_is_positive_int32[2147483648]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_capacity_is_positive_int32[True]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_capacity_is_positive_int32[1.5]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_capacity_is_positive_int32[12]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_price_rejects_invalid_float_or_overflow[-1]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_price_rejects_invalid_float_or_overflow[NaN]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_price_rejects_invalid_float_or_overflow[Infinity]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_price_rejects_invalid_float_or_overflow[10.001]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_price_rejects_invalid_float_or_overflow[0.1]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_price_rejects_invalid_float_or_overflow[10000000000000000.00]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_price_rejects_invalid_float_or_overflow[None]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_decimal_zero_and_exact_price",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_utc_conversion_and_naive_rejection",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_date_boundaries_and_state_machine",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_rowversion_and_metadata_extension_are_separate",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_service_calls_cannot_bypass_authorization[catalog]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_service_calls_cannot_bypass_authorization[event]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd3.test_validation.test_service_calls_cannot_bypass_authorization[type]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_gui.test_native_navigation_and_payment_permissions[ADMINISTRATOR]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_gui.test_native_navigation_and_payment_permissions[ORGANIZER]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_gui.test_native_navigation_and_payment_permissions[PARTICIPANT]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_gui.test_create_registration_form_validates_empty_and_role",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_gui.test_ticket_export_interaction_uses_service_not_new_issuance",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_unit.test_basket_rejects_untrusted_or_invalid_input[items0]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_unit.test_basket_rejects_untrusted_or_invalid_input[None]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_unit.test_basket_rejects_untrusted_or_invalid_input[items2]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_unit.test_basket_rejects_untrusted_or_invalid_input[items3]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_unit.test_basket_rejects_untrusted_or_invalid_input[items4]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_unit.test_basket_rejects_untrusted_or_invalid_input[items5]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_unit.test_basket_rejects_untrusted_or_invalid_input[items6]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_unit.test_key_and_basket_normalization",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_unit.test_qr_parser_never_accepts_urls_pii_or_malformed[https://example.invalid]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_unit.test_qr_parser_never_accepts_urls_pii_or_malformed[ETM1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_unit.test_qr_parser_never_accepts_urls_pii_or_malformed[ETM1:000000000000000000000000000000000000000000000000000000000000000]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_unit.test_qr_parser_never_accepts_urls_pii_or_malformed[ETM1:zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_unit.test_qr_parser_never_accepts_urls_pii_or_malformed[None]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_unit.test_qr_is_deterministic_and_token_not_in_repr",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_unit.test_export_path_and_overwrite_safety",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_unit.test_reservation_ttl_configuration",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_gd4_unit.test_long_vietnamese_fields_remain_on_one_pdf_page",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_free_multi_ticket_idempotent_history",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_paid_and_mixed_basket_require_authorized_full_payment",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_private_scope_cancel_and_duplicate_cancel",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_rejected_payment_retry_expiration_and_late_money",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_paid_cancel_requires_admin_refund_and_invalidates_qr",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_qr_determinism_rotation_permissions_and_pdf_png",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_registration_validation[invalid_event]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_registration_validation[zero]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_registration_validation[negative]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_registration_validation[over100]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_registration_validation[wrong_type]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_registration_validation[sold_out]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_registration_validation[closed]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_paid_confirmation_rollback_after_ticket_failure",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_closed_event_honors_existing_unexpired_paid_hold",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_free_creation_failure_rolls_back_header_details_and_tickets",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_two_users_final_ticket_and_concurrent_issue",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_cancel_reserve_race_and_expire_confirm_race",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd4.test_workflows_sql.test_independent_processes_compete_for_final_slot",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_checkins_sql.test_verify_commit_duplicate_history_audit_and_no_reexport_used",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_checkins_sql.test_staff_rbac[p1]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_checkins_sql.test_staff_rbac[p2]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_checkins_sql.test_staff_rbac[other]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_checkins_sql.test_corrupt_unknown_rotated_wrong_event_cancelled",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_checkins_sql.test_authoritative_windows_and_payment[early-EVENT_NOT_OPEN]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_checkins_sql.test_authoritative_windows_and_payment[ended-EXPIRED_TICKET]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_checkins_sql.test_authoritative_windows_and_payment[completed-EVENT_NOT_OPEN]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_checkins_sql.test_authoritative_windows_and_payment[closed-VALID]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_checkins_sql.test_authoritative_windows_and_payment[payment-PAYMENT_NOT_CONFIRMED]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_checkins_sql.test_insert_failure_rolls_back_used_checkin_audit",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_checkins_sql.test_reports_multitype_payment_refund_and_privacy",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_checkins_sql.test_attendance_denominator_and_history_filters",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_checkins_sql.test_revoked_session_and_refund_cashflow_period",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_checkins_sql.test_empty_report_outside_event_date_and_private_admissions",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_checkins_sql.test_refund_and_checkin_share_event_mutex",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_checkins_sql.test_rotation_and_checkin_cannot_use_invalidated_hash",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_checkins_sql.test_two_independent_processes_check_in_once",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_export_scanner_gui.test_ooxml_typed_numbers_dates_and_no_formula_injection",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_export_scanner_gui.test_pdf_unicode_multipage_and_long_fields",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_export_scanner_gui.test_decode_actual_qr_image",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_export_scanner_gui.test_invalid_report_period[bad-None]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_export_scanner_gui.test_invalid_report_period[start1-end1]",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_export_scanner_gui.test_export_invalid_path_and_no_overwrite",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_export_scanner_gui.test_camera_worker_debounce_and_cleanup",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_export_scanner_gui.test_camera_unavailable_reports_failure_and_releases",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_export_scanner_gui.test_manual_verification_confirmation_requires_current_value",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.gd5.test_export_scanner_gui.test_report_gui_filters_and_export_action",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.test_gd1_artifacts.ArtifactTests.test_all_tables_columns_and_constraints_match_contract",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.test_gd1_artifacts.ArtifactTests.test_diagrams_have_expected_types",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.test_gd1_artifacts.ArtifactTests.test_dictionary_and_erd_cover_all_schema_entities",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.test_gd1_artifacts.ArtifactTests.test_document_relative_links_resolve",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.test_gd1_artifacts.ArtifactTests.test_foreign_keys_reference_existing_candidate_keys_in_order",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.test_gd1_artifacts.ArtifactTests.test_indexes_and_safe_bootstrap",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.test_gd1_artifacts.ArtifactTests.test_issuance_and_event_integrity_are_declarative",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.test_gd1_artifacts.ArtifactTests.test_money_and_time_types_and_stable_ids",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.test_gd1_artifacts.ArtifactTests.test_nine_modules_have_all_requested_fields",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.test_gd1_artifacts.ArtifactTests.test_python_source_compiles",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.test_gd1_artifacts.ArtifactTests.test_required_deliverables_are_nonempty",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.test_gd1_artifacts.ArtifactTests.test_stack_and_package_scaffold",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.test_gd1_artifacts.ArtifactTests.test_test_plan_traces_every_module",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.test_gd1_artifacts.ArtifactTests.test_transaction_examples_rollback_and_are_opt_in",
+      "status": "Passed"
+    },
+    {
+      "name": "tests.test_gd1_artifacts.ArtifactTests.test_use_cases_roles_and_screen_specs",
+      "status": "Passed"
+    }
+  ]
+}

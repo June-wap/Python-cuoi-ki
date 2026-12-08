@@ -1,0 +1,30 @@
+sequenceDiagram
+    actor P as Participant
+    participant UI as PySide6
+    participant S as RegistrationService
+    participant DB as SQL Server
+    P->>UI: Choose basket and submit
+    UI->>S: Register command with RequestKey
+    S->>DB: BEGIN TRAN and lock event UPDLOCK HOLDLOCK
+    DB-->>S: Serialized event context
+    S->>DB: Check RequestKey and expire old Pending
+    alt Existing key with same payload
+        DB-->>S: Existing registration
+        S->>DB: COMMIT
+    else New request
+        S->>DB: Lock types and query commitments
+        alt Not enough capacity or invalid window
+            S->>DB: ROLLBACK
+            S-->>UI: SOLD_OUT or validation code
+        else Valid basket
+            S->>DB: INSERT Pending header details history
+            alt Free registration
+                S->>DB: Confirm and INSERT unique ticket slots
+            else Paid registration
+                Note over S,DB: Hold until ExpiresAt and later payment confirmation
+            end
+            S->>DB: COMMIT
+            S-->>UI: RegistrationResult
+        end
+    end
+    UI-->>P: Result or actionable error

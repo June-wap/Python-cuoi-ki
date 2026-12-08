@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "executed_at": "2026-11-16T22:35:19+07:00",
+  "docker_version": "Docker version 29.8.0, build 88096ef",
+  "compose_version": "Docker Compose version v5.5.1",
+  "backend": {
+    "os": "linux",
+    "architecture": "x86_64",
+    "cpus": 12,
+    "memory_bytes": 10429939712
+  },
+  "sql": {
+    "version": "16.0.4325.4",
+    "edition": "Developer Edition (64-bit)",
+    "database": "EventTicketManagementDB",
+    "tables": [
+      "AuditLogs",
+      "CheckIns",
+      "EventOrganizers",
+      "Events",
+      "Payments",
+      "RegistrationDetails",
+      "Registrations",
+      "RegistrationStatusHistory",
+      "Tickets",
+      "TicketTypes",
+      "Users"
+    ],
+    "schema_verification": {
+      "tables_verified": 11,
+      "status": "Passed"
+    },
+    "seed_users": 3
+  },
+  "container": {
+    "image_id": "sha256:4525e3efac9f3e241cb003bb2ff2a82818b502f37e12049d788b1a9fa7e13b7f",
+    "image": "mcr.microsoft.com/mssql/server:2022-latest",
+    "state": "running",
+    "ports": {
+      "1433/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "14333"
+        }
+      ]
+    },
+    "mounts": [
+      {
+        "Type": "volume",
+        "Name": "eventticketmanagement_sqlserver_data",
+        "Source": "/var/lib/docker/volumes/eventticketmanagement_sqlserver_data/_data",
+        "Destination": "/var/opt/mssql",
+        "Driver": "local",
+        "Mode": "rw",
+        "RW": true,
+        "Propagation": ""
+      }
+    ]
+  },
+  "credential_scan": {
+    "status": "PASS",
+    "checked_files": 66,
+    "secrets_found": false
+  },
+  "authentication_mode": "SQL Auth - local development",
+  "odbc_driver": "ODBC Driver 18 for SQL Server",
+  "port": "127.0.0.1:14333"
+}

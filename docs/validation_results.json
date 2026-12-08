@@ -1,0 +1,25 @@
+{
+  "executed_at_utc_plus_07": "2026-11-16T21:15:20+07:00",
+  "python": "3.11.9",
+  "static": {
+    "run": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0
+  },
+  "mermaid": {
+    "passed": 8,
+    "failed": 0,
+    "not_run": 0,
+    "parser": "11.17.2"
+  },
+  "sql_server_execution": "Not Run",
+  "business_cases_TC_01_to_TC_30": "Not Run",
+  "environment": {
+    "sqlcmd": false,
+    "pyodbc": false,
+    "sqlalchemy": false,
+    "pytest": false
+  },
+  "output": "test_all_tables_columns_and_constraints_match_contract (test_gd1_artifacts.ArtifactTests.test_all_tables_columns_and_constraints_match_contract) ... ok\ntest_diagrams_have_expected_types (test_gd1_artifacts.ArtifactTests.test_diagrams_have_expected_types) ... ok\ntest_dictionary_and_erd_cover_all_schema_entities (test_gd1_artifacts.ArtifactTests.test_dictionary_and_erd_cover_all_schema_entities) ... ok\ntest_document_relative_links_resolve (test_gd1_artifacts.ArtifactTests.test_document_relative_links_resolve) ... ok\ntest_foreign_keys_reference_existing_candidate_keys_in_order (test_gd1_artifacts.ArtifactTests.test_foreign_keys_reference_existing_candidate_keys_in_order) ... ok\ntest_indexes_and_safe_bootstrap (test_gd1_artifacts.ArtifactTests.test_indexes_and_safe_bootstrap) ... ok\ntest_issuance_and_event_integrity_are_declarative (test_gd1_artifacts.ArtifactTests.test_issuance_and_event_integrity_are_declarative) ... ok\ntest_money_and_time_types_and_stable_ids (test_gd1_artifacts.ArtifactTests.test_money_and_time_types_and_stable_ids) ... ok\ntest_nine_modules_have_all_requested_fields (test_gd1_artifacts.ArtifactTests.test_nine_modules_have_all_requested_fields) ... ok\ntest_python_source_compiles (test_gd1_artifacts.ArtifactTests.test_python_source_compiles) ... ok\ntest_required_deliverables_are_nonempty (test_gd1_artifacts.ArtifactTests.test_required_deliverables_are_nonempty) ... ok\ntest_stack_and_package_scaffold (test_gd1_artifacts.ArtifactTests.test_stack_and_package_scaffold) ... ok\ntest_test_plan_traces_every_module (test_gd1_artifacts.ArtifactTests.test_test_plan_traces_every_module) ... ok\ntest_transaction_examples_rollback_and_are_opt_in (test_gd1_artifacts.ArtifactTests.test_transaction_examples_rollback_and_are_opt_in) ... ok\ntest_use_cases_roles_and_screen_specs (test_gd1_artifacts.ArtifactTests.test_use_cases_roles_and_screen_specs) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.259s\n\nOK\n"
+}

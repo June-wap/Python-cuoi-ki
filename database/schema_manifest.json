@@ -1,0 +1,1056 @@
+{
+  "Users": {
+    "columns": [
+      [
+        "UserId",
+        "BIGINT IDENTITY(1,1)",
+        false,
+        null,
+        "ID ổn định; primary key"
+      ],
+      [
+        "CreatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Thời gian tạo UTC"
+      ],
+      [
+        "UpdatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Ứng dụng cập nhật trong cùng transaction"
+      ],
+      [
+        "RowVersion",
+        "ROWVERSION",
+        false,
+        null,
+        "Optimistic concurrency; không phải timestamp thời gian"
+      ],
+      [
+        "Email",
+        "NVARCHAR(254)",
+        false,
+        null,
+        "Trim + lowercase ở service; collation không phân biệt hoa thường"
+      ],
+      [
+        "DisplayName",
+        "NVARCHAR(150)",
+        false,
+        null,
+        "Tên hiển thị tiếng Việt"
+      ],
+      [
+        "PasswordHash",
+        "NVARCHAR(512)",
+        true,
+        null,
+        "Argon2id encoded hash gồm salt, tham số; NULL chỉ cho seed bị khóa"
+      ],
+      [
+        "Role",
+        "NVARCHAR(20)",
+        false,
+        "N'PARTICIPANT'",
+        "Một vai trò chính trên mỗi tài khoản"
+      ],
+      [
+        "IsActive",
+        "BIT",
+        false,
+        "0",
+        "Chỉ mở sau khi có mật khẩu hợp lệ"
+      ]
+    ],
+    "constraints": [
+      "CONSTRAINT UQ_Users_Email UNIQUE (Email)",
+      "CONSTRAINT CK_Users_Role CHECK (Role IN (N'ADMINISTRATOR', N'ORGANIZER', N'PARTICIPANT'))",
+      "CONSTRAINT CK_Users_ActivePassword CHECK (IsActive = 0 OR PasswordHash IS NOT NULL)",
+      "CONSTRAINT CK_Users_Name CHECK (LEN(LTRIM(RTRIM(DisplayName))) > 0)"
+    ],
+    "indexes": [],
+    "purpose": "Tài khoản, vai trò và trạng thái khóa"
+  },
+  "Events": {
+    "columns": [
+      [
+        "EventId",
+        "BIGINT IDENTITY(1,1)",
+        false,
+        null,
+        "ID ổn định; primary key"
+      ],
+      [
+        "CreatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Thời gian tạo UTC"
+      ],
+      [
+        "UpdatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Ứng dụng cập nhật trong cùng transaction"
+      ],
+      [
+        "RowVersion",
+        "ROWVERSION",
+        false,
+        null,
+        "Optimistic concurrency; không phải timestamp thời gian"
+      ],
+      [
+        "EventCode",
+        "NVARCHAR(40)",
+        false,
+        null,
+        "Mã nghiệp vụ duy nhất"
+      ],
+      [
+        "Title",
+        "NVARCHAR(200)",
+        false,
+        null,
+        "Tên sự kiện"
+      ],
+      [
+        "Description",
+        "NVARCHAR(MAX)",
+        true,
+        null,
+        "Nội dung"
+      ],
+      [
+        "Venue",
+        "NVARCHAR(300)",
+        false,
+        null,
+        "Địa điểm"
+      ],
+      [
+        "OrganizerName",
+        "NVARCHAR(200)",
+        false,
+        null,
+        "Đơn vị tổ chức"
+      ],
+      [
+        "OwnerId",
+        "BIGINT",
+        false,
+        null,
+        "Người phụ trách; phải là Organizer/Admin tại service"
+      ],
+      [
+        "StartsAt",
+        "DATETIME2(3)",
+        false,
+        null,
+        "Bắt đầu UTC"
+      ],
+      [
+        "EndsAt",
+        "DATETIME2(3)",
+        false,
+        null,
+        "Kết thúc UTC"
+      ],
+      [
+        "RegistrationOpensAt",
+        "DATETIME2(3)",
+        false,
+        null,
+        "Mở đăng ký UTC"
+      ],
+      [
+        "RegistrationClosesAt",
+        "DATETIME2(3)",
+        false,
+        null,
+        "Đóng đăng ký UTC"
+      ],
+      [
+        "Capacity",
+        "INT",
+        false,
+        null,
+        "Sức chứa thực tế"
+      ],
+      [
+        "Status",
+        "NVARCHAR(20)",
+        false,
+        "N'Draft'",
+        "Draft/Published/Closed/Completed/Cancelled"
+      ]
+    ],
+    "constraints": [
+      "CONSTRAINT UQ_Events_Code UNIQUE (EventCode)",
+      "CONSTRAINT FK_Events_Owner FOREIGN KEY (OwnerId) REFERENCES dbo.Users(UserId)",
+      "CONSTRAINT CK_Events_Capacity CHECK (Capacity > 0)",
+      "CONSTRAINT CK_Events_Time CHECK (EndsAt > StartsAt AND RegistrationOpensAt < RegistrationClosesAt AND RegistrationClosesAt <= StartsAt)",
+      "CONSTRAINT CK_Events_Status CHECK (Status IN (N'Draft',N'Published',N'Closed',N'Completed',N'Cancelled'))"
+    ],
+    "indexes": [
+      [
+        "IX_Events_Status_Start",
+        "Status, StartsAt",
+        ""
+      ],
+      [
+        "IX_Events_Owner",
+        "OwnerId",
+        ""
+      ]
+    ],
+    "purpose": "Sự kiện và giới hạn tổng sức chứa"
+  },
+  "EventOrganizers": {
+    "columns": [
+      [
+        "EventOrganizerId",
+        "BIGINT IDENTITY(1,1)",
+        false,
+        null,
+        "ID ổn định; primary key"
+      ],
+      [
+        "CreatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Thời gian tạo UTC"
+      ],
+      [
+        "UpdatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Ứng dụng cập nhật trong cùng transaction"
+      ],
+      [
+        "RowVersion",
+        "ROWVERSION",
+        false,
+        null,
+        "Optimistic concurrency; không phải timestamp thời gian"
+      ],
+      [
+        "EventId",
+        "BIGINT",
+        false,
+        null,
+        "Sự kiện được phân công"
+      ],
+      [
+        "UserId",
+        "BIGINT",
+        false,
+        null,
+        "Organizer được phân công"
+      ]
+    ],
+    "constraints": [
+      "CONSTRAINT UQ_EventOrganizers_Pair UNIQUE (EventId, UserId)",
+      "CONSTRAINT FK_EventOrganizers_Event FOREIGN KEY (EventId) REFERENCES dbo.Events(EventId)",
+      "CONSTRAINT FK_EventOrganizers_User FOREIGN KEY (UserId) REFERENCES dbo.Users(UserId)"
+    ],
+    "indexes": [
+      [
+        "IX_EventOrganizers_User",
+        "UserId, EventId",
+        ""
+      ]
+    ],
+    "purpose": "Phân quyền nhiều người tổ chức; owner luôn có quyền"
+  },
+  "TicketTypes": {
+    "columns": [
+      [
+        "TicketTypeId",
+        "BIGINT IDENTITY(1,1)",
+        false,
+        null,
+        "ID ổn định; primary key"
+      ],
+      [
+        "CreatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Thời gian tạo UTC"
+      ],
+      [
+        "UpdatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Ứng dụng cập nhật trong cùng transaction"
+      ],
+      [
+        "RowVersion",
+        "ROWVERSION",
+        false,
+        null,
+        "Optimistic concurrency; không phải timestamp thời gian"
+      ],
+      [
+        "EventId",
+        "BIGINT",
+        false,
+        null,
+        "Sự kiện sở hữu"
+      ],
+      [
+        "Name",
+        "NVARCHAR(100)",
+        false,
+        null,
+        "Tên loại vé"
+      ],
+      [
+        "Price",
+        "DECIMAL(18,2)",
+        false,
+        "0",
+        "VND; 0 là miễn phí"
+      ],
+      [
+        "Quota",
+        "INT",
+        false,
+        null,
+        "Hạn mức loại vé"
+      ],
+      [
+        "SalesOpensAt",
+        "DATETIME2(3)",
+        false,
+        null,
+        "Mở bán UTC"
+      ],
+      [
+        "SalesClosesAt",
+        "DATETIME2(3)",
+        false,
+        null,
+        "Đóng bán UTC"
+      ],
+      [
+        "IsActive",
+        "BIT",
+        false,
+        "1",
+        "Cho phép đăng ký mới"
+      ]
+    ],
+    "constraints": [
+      "CONSTRAINT FK_TicketTypes_Event FOREIGN KEY (EventId) REFERENCES dbo.Events(EventId)",
+      "CONSTRAINT UQ_TicketTypes_EventId UNIQUE (TicketTypeId, EventId)",
+      "CONSTRAINT UQ_TicketTypes_Name UNIQUE (EventId, Name)",
+      "CONSTRAINT CK_TicketTypes_Quota CHECK (Quota > 0)",
+      "CONSTRAINT CK_TicketTypes_Price CHECK (Price >= 0)",
+      "CONSTRAINT CK_TicketTypes_Sales CHECK (SalesOpensAt < SalesClosesAt)"
+    ],
+    "indexes": [],
+    "purpose": "Loại vé; service kiểm tra cửa sổ bán nằm trong cửa sổ sự kiện"
+  },
+  "Registrations": {
+    "columns": [
+      [
+        "RegistrationId",
+        "BIGINT IDENTITY(1,1)",
+        false,
+        null,
+        "ID ổn định; primary key"
+      ],
+      [
+        "CreatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Thời gian tạo UTC"
+      ],
+      [
+        "UpdatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Ứng dụng cập nhật trong cùng transaction"
+      ],
+      [
+        "RowVersion",
+        "ROWVERSION",
+        false,
+        null,
+        "Optimistic concurrency; không phải timestamp thời gian"
+      ],
+      [
+        "RegistrationCode",
+        "UNIQUEIDENTIFIER",
+        false,
+        "NEWID()",
+        "Mã đăng ký"
+      ],
+      [
+        "RequestKey",
+        "UNIQUEIDENTIFIER",
+        false,
+        null,
+        "Idempotency key cho retry yêu cầu"
+      ],
+      [
+        "UserId",
+        "BIGINT",
+        false,
+        null,
+        "Chủ đăng ký"
+      ],
+      [
+        "EventId",
+        "BIGINT",
+        false,
+        null,
+        "Một đăng ký chỉ thuộc một sự kiện"
+      ],
+      [
+        "Status",
+        "NVARCHAR(20)",
+        false,
+        "N'Pending'",
+        "Pending/Confirmed/Cancelled/Expired"
+      ],
+      [
+        "TotalAmount",
+        "DECIMAL(18,2)",
+        false,
+        null,
+        "Tổng snapshot detail; service bảo đảm bằng tổng dòng"
+      ],
+      [
+        "ExpiresAt",
+        "DATETIME2(3)",
+        false,
+        null,
+        "Hạn giữ chỗ; dùng cho Pending"
+      ],
+      [
+        "ConfirmedAt",
+        "DATETIME2(3)",
+        true,
+        null,
+        "Thời điểm xác nhận"
+      ]
+    ],
+    "constraints": [
+      "CONSTRAINT UQ_Registrations_Code UNIQUE (RegistrationCode)",
+      "CONSTRAINT UQ_Registrations_Request UNIQUE (UserId, RequestKey)",
+      "CONSTRAINT UQ_Registrations_Event UNIQUE (RegistrationId, EventId)",
+      "CONSTRAINT FK_Registrations_User FOREIGN KEY (UserId) REFERENCES dbo.Users(UserId)",
+      "CONSTRAINT FK_Registrations_Event FOREIGN KEY (EventId) REFERENCES dbo.Events(EventId)",
+      "CONSTRAINT CK_Registrations_Status CHECK (Status IN (N'Pending',N'Confirmed',N'Cancelled',N'Expired'))",
+      "CONSTRAINT CK_Registrations_Total CHECK (TotalAmount >= 0)",
+      "CONSTRAINT CK_Registrations_Expiry CHECK (ExpiresAt > CreatedAt)",
+      "CONSTRAINT CK_Registrations_Confirmation CHECK (Status <> N'Confirmed' OR ConfirmedAt IS NOT NULL)"
+    ],
+    "indexes": [
+      [
+        "IX_Registrations_Inventory",
+        "EventId, Status, ExpiresAt",
+        ""
+      ],
+      [
+        "IX_Registrations_User",
+        "UserId, CreatedAt",
+        ""
+      ]
+    ],
+    "purpose": "Đơn đăng ký kiêm giữ chỗ; không xóa lịch sử"
+  },
+  "RegistrationDetails": {
+    "columns": [
+      [
+        "RegistrationDetailId",
+        "BIGINT IDENTITY(1,1)",
+        false,
+        null,
+        "ID ổn định; primary key"
+      ],
+      [
+        "CreatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Thời gian tạo UTC"
+      ],
+      [
+        "UpdatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Ứng dụng cập nhật trong cùng transaction"
+      ],
+      [
+        "RowVersion",
+        "ROWVERSION",
+        false,
+        null,
+        "Optimistic concurrency; không phải timestamp thời gian"
+      ],
+      [
+        "RegistrationId",
+        "BIGINT",
+        false,
+        null,
+        "Đăng ký cha"
+      ],
+      [
+        "EventId",
+        "BIGINT",
+        false,
+        null,
+        "Khóa ghép ngăn đăng ký sai sự kiện"
+      ],
+      [
+        "TicketTypeId",
+        "BIGINT",
+        false,
+        null,
+        "Loại vé"
+      ],
+      [
+        "Quantity",
+        "INT",
+        false,
+        null,
+        "Số lượng; bất biến sau commit"
+      ],
+      [
+        "UnitPrice",
+        "DECIMAL(18,2)",
+        false,
+        null,
+        "Đơn giá snapshot; không đổi theo giá bán mới"
+      ]
+    ],
+    "constraints": [
+      "CONSTRAINT FK_RegistrationDetails_Registration FOREIGN KEY (RegistrationId, EventId) REFERENCES dbo.Registrations(RegistrationId, EventId)",
+      "CONSTRAINT FK_RegistrationDetails_Type FOREIGN KEY (TicketTypeId, EventId) REFERENCES dbo.TicketTypes(TicketTypeId, EventId)",
+      "CONSTRAINT UQ_RegistrationDetails_Type UNIQUE (RegistrationId, TicketTypeId)",
+      "CONSTRAINT UQ_RegistrationDetails_IssueBound UNIQUE (RegistrationDetailId, EventId, TicketTypeId, Quantity)",
+      "CONSTRAINT CK_RegistrationDetails_Quantity CHECK (Quantity BETWEEN 1 AND 100)",
+      "CONSTRAINT CK_RegistrationDetails_Price CHECK (UnitPrice >= 0)"
+    ],
+    "indexes": [
+      [
+        "IX_RegistrationDetails_Type",
+        "TicketTypeId, RegistrationId",
+        ""
+      ]
+    ],
+    "purpose": "Dòng đặt vé; từ 1 đến 100 vé mỗi loại mỗi đăng ký"
+  },
+  "Tickets": {
+    "columns": [
+      [
+        "TicketId",
+        "BIGINT IDENTITY(1,1)",
+        false,
+        null,
+        "ID ổn định; primary key"
+      ],
+      [
+        "CreatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Thời gian tạo UTC"
+      ],
+      [
+        "UpdatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Ứng dụng cập nhật trong cùng transaction"
+      ],
+      [
+        "RowVersion",
+        "ROWVERSION",
+        false,
+        null,
+        "Optimistic concurrency; không phải timestamp thời gian"
+      ],
+      [
+        "RegistrationDetailId",
+        "BIGINT",
+        false,
+        null,
+        "Dòng đăng ký gốc"
+      ],
+      [
+        "EventId",
+        "BIGINT",
+        false,
+        null,
+        "Sự kiện phải khớp dòng"
+      ],
+      [
+        "TicketTypeId",
+        "BIGINT",
+        false,
+        null,
+        "Loại vé phải khớp dòng"
+      ],
+      [
+        "DetailQuantity",
+        "INT",
+        false,
+        null,
+        "Lặp Quantity để FK + CHECK giới hạn số vé"
+      ],
+      [
+        "Ordinal",
+        "INT",
+        false,
+        null,
+        "Vị trí 1..Quantity; không tái sử dụng khi hủy"
+      ],
+      [
+        "TicketCode",
+        "UNIQUEIDENTIFIER",
+        false,
+        "NEWID()",
+        "Mã hiển thị, không dùng làm QR credential"
+      ],
+      [
+        "QRTokenHash",
+        "BINARY(32)",
+        false,
+        null,
+        "SHA-256 của 32 byte ngẫu nhiên; chỉ hash lưu DB"
+      ],
+      [
+        "Status",
+        "NVARCHAR(20)",
+        false,
+        "N'Active'",
+        "Active/Used/Cancelled"
+      ],
+      [
+        "IssuedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Thời điểm phát hành UTC"
+      ]
+    ],
+    "constraints": [
+      "CONSTRAINT FK_Tickets_Detail FOREIGN KEY (RegistrationDetailId, EventId, TicketTypeId, DetailQuantity) REFERENCES dbo.RegistrationDetails(RegistrationDetailId, EventId, TicketTypeId, Quantity)",
+      "CONSTRAINT UQ_Tickets_Code UNIQUE (TicketCode)",
+      "CONSTRAINT UQ_Tickets_QRHash UNIQUE (QRTokenHash)",
+      "CONSTRAINT UQ_Tickets_Slot UNIQUE (RegistrationDetailId, Ordinal)",
+      "CONSTRAINT UQ_Tickets_Event UNIQUE (TicketId, EventId)",
+      "CONSTRAINT CK_Tickets_Ordinal CHECK (Ordinal >= 1 AND Ordinal <= DetailQuantity)",
+      "CONSTRAINT CK_Tickets_Status CHECK (Status IN (N'Active',N'Used',N'Cancelled'))"
+    ],
+    "indexes": [
+      [
+        "IX_Tickets_Event_Status",
+        "EventId, Status",
+        ""
+      ]
+    ],
+    "purpose": "Một dòng là một vé; UNIQUE slot giới hạn phát hành ngay tại DB"
+  },
+  "Payments": {
+    "columns": [
+      [
+        "PaymentId",
+        "BIGINT IDENTITY(1,1)",
+        false,
+        null,
+        "ID ổn định; primary key"
+      ],
+      [
+        "CreatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Thời gian tạo UTC"
+      ],
+      [
+        "UpdatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Ứng dụng cập nhật trong cùng transaction"
+      ],
+      [
+        "RowVersion",
+        "ROWVERSION",
+        false,
+        null,
+        "Optimistic concurrency; không phải timestamp thời gian"
+      ],
+      [
+        "RegistrationId",
+        "BIGINT",
+        false,
+        null,
+        "Đăng ký thanh toán"
+      ],
+      [
+        "AttemptKey",
+        "UNIQUEIDENTIFIER",
+        false,
+        null,
+        "Idempotency cho mỗi lần thanh toán"
+      ],
+      [
+        "Amount",
+        "DECIMAL(18,2)",
+        false,
+        null,
+        "Thanh toán toàn bộ một đơn; không thanh toán từng phần"
+      ],
+      [
+        "Currency",
+        "NVARCHAR(3)",
+        false,
+        "N'VND'",
+        "Chỉ VND trong phạm vi đồ án"
+      ],
+      [
+        "Status",
+        "NVARCHAR(20)",
+        false,
+        "N'Pending'",
+        "Pending/Paid/Failed/Refunded"
+      ],
+      [
+        "Method",
+        "NVARCHAR(20)",
+        false,
+        "N'Manual'",
+        "Manual/BankTransfer; chưa có gateway"
+      ],
+      [
+        "Reference",
+        "NVARCHAR(100)",
+        true,
+        null,
+        "Mã đối soát; không chứa số thẻ"
+      ],
+      [
+        "ConfirmedBy",
+        "BIGINT",
+        true,
+        null,
+        "Admin xác nhận, hoàn tiền hoặc thất bại"
+      ],
+      [
+        "PaidAt",
+        "DATETIME2(3)",
+        true,
+        null,
+        "Mốc đã thu tiền; giữ nguyên khi refund"
+      ],
+      [
+        "RefundedAt",
+        "DATETIME2(3)",
+        true,
+        null,
+        "Mốc hoàn tiền toàn phần"
+      ]
+    ],
+    "constraints": [
+      "CONSTRAINT FK_Payments_Registration FOREIGN KEY (RegistrationId) REFERENCES dbo.Registrations(RegistrationId)",
+      "CONSTRAINT FK_Payments_Confirmer FOREIGN KEY (ConfirmedBy) REFERENCES dbo.Users(UserId)",
+      "CONSTRAINT UQ_Payments_Attempt UNIQUE (AttemptKey)",
+      "CONSTRAINT CK_Payments_Amount CHECK (Amount > 0)",
+      "CONSTRAINT CK_Payments_Currency CHECK (Currency = N'VND')",
+      "CONSTRAINT CK_Payments_Method CHECK (Method IN (N'Manual', N'BankTransfer'))",
+      "CONSTRAINT CK_Payments_Status CHECK (Status IN (N'Pending',N'Paid',N'Failed',N'Refunded'))",
+      "CONSTRAINT CK_Payments_Paid CHECK (Status NOT IN (N'Paid',N'Refunded') OR (PaidAt IS NOT NULL AND ConfirmedBy IS NOT NULL))",
+      "CONSTRAINT CK_Payments_Refund CHECK ((Status = N'Refunded' AND RefundedAt IS NOT NULL AND RefundedAt >= PaidAt) OR (Status <> N'Refunded' AND RefundedAt IS NULL))"
+    ],
+    "indexes": [
+      [
+        "UX_Payments_OnePaid",
+        "RegistrationId",
+        "WHERE Status = N'Paid'"
+      ],
+      [
+        "IX_Payments_Registration_Status",
+        "RegistrationId, Status",
+        ""
+      ]
+    ],
+    "purpose": "Nhiều attempt, tối đa một Paid; Refunded là toàn phần và hủy đơn, không tái xác nhận"
+  },
+  "CheckIns": {
+    "columns": [
+      [
+        "CheckInId",
+        "BIGINT IDENTITY(1,1)",
+        false,
+        null,
+        "ID ổn định; primary key"
+      ],
+      [
+        "CreatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Thời gian tạo UTC"
+      ],
+      [
+        "UpdatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Ứng dụng cập nhật trong cùng transaction"
+      ],
+      [
+        "RowVersion",
+        "ROWVERSION",
+        false,
+        null,
+        "Optimistic concurrency; không phải timestamp thời gian"
+      ],
+      [
+        "TicketId",
+        "BIGINT",
+        false,
+        null,
+        "Một lần check-in thành công duy nhất"
+      ],
+      [
+        "EventId",
+        "BIGINT",
+        false,
+        null,
+        "Phải khớp vé"
+      ],
+      [
+        "CheckedInBy",
+        "BIGINT",
+        false,
+        null,
+        "Admin/Organizer phụ trách"
+      ],
+      [
+        "CheckedInAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Thời gian UTC"
+      ],
+      [
+        "DeviceName",
+        "NVARCHAR(100)",
+        true,
+        null,
+        "Tên thiết bị, không chứa QR"
+      ]
+    ],
+    "constraints": [
+      "CONSTRAINT UQ_CheckIns_Ticket UNIQUE (TicketId)",
+      "CONSTRAINT FK_CheckIns_TicketEvent FOREIGN KEY (TicketId, EventId) REFERENCES dbo.Tickets(TicketId, EventId)",
+      "CONSTRAINT FK_CheckIns_User FOREIGN KEY (CheckedInBy) REFERENCES dbo.Users(UserId)"
+    ],
+    "indexes": [
+      [
+        "IX_CheckIns_Event_Time",
+        "EventId, CheckedInAt",
+        ""
+      ]
+    ],
+    "purpose": "Chỉ lưu lượt thành công; lần quét bị từ chối ghi AuditLogs"
+  },
+  "RegistrationStatusHistory": {
+    "columns": [
+      [
+        "HistoryId",
+        "BIGINT IDENTITY(1,1)",
+        false,
+        null,
+        "ID ổn định; primary key"
+      ],
+      [
+        "CreatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Thời gian tạo UTC"
+      ],
+      [
+        "UpdatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Ứng dụng cập nhật trong cùng transaction"
+      ],
+      [
+        "RowVersion",
+        "ROWVERSION",
+        false,
+        null,
+        "Optimistic concurrency; không phải timestamp thời gian"
+      ],
+      [
+        "RegistrationId",
+        "BIGINT",
+        false,
+        null,
+        "Đăng ký"
+      ],
+      [
+        "FromStatus",
+        "NVARCHAR(20)",
+        true,
+        null,
+        "NULL khi tạo"
+      ],
+      [
+        "ToStatus",
+        "NVARCHAR(20)",
+        false,
+        null,
+        "Trạng thái mới"
+      ],
+      [
+        "ChangedBy",
+        "BIGINT",
+        true,
+        null,
+        "NULL khi tác vụ hệ thống"
+      ],
+      [
+        "Reason",
+        "NVARCHAR(300)",
+        false,
+        null,
+        "Lý do thay đổi; không chứa bí mật"
+      ]
+    ],
+    "constraints": [
+      "CONSTRAINT FK_History_Registration FOREIGN KEY (RegistrationId) REFERENCES dbo.Registrations(RegistrationId)",
+      "CONSTRAINT FK_History_User FOREIGN KEY (ChangedBy) REFERENCES dbo.Users(UserId)",
+      "CONSTRAINT CK_History_From CHECK (FromStatus IS NULL OR FromStatus IN (N'Pending',N'Confirmed',N'Cancelled',N'Expired'))",
+      "CONSTRAINT CK_History_To CHECK (ToStatus IN (N'Pending',N'Confirmed',N'Cancelled',N'Expired'))"
+    ],
+    "indexes": [
+      [
+        "IX_History_Registration",
+        "RegistrationId, CreatedAt",
+        ""
+      ]
+    ],
+    "purpose": "Lịch sử append-only, cùng transaction với chuyển trạng thái"
+  },
+  "AuditLogs": {
+    "columns": [
+      [
+        "AuditLogId",
+        "BIGINT IDENTITY(1,1)",
+        false,
+        null,
+        "ID ổn định; primary key"
+      ],
+      [
+        "CreatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Thời gian tạo UTC"
+      ],
+      [
+        "UpdatedAt",
+        "DATETIME2(3)",
+        false,
+        "SYSUTCDATETIME()",
+        "Ứng dụng cập nhật trong cùng transaction"
+      ],
+      [
+        "RowVersion",
+        "ROWVERSION",
+        false,
+        null,
+        "Optimistic concurrency; không phải timestamp thời gian"
+      ],
+      [
+        "ActorId",
+        "BIGINT",
+        true,
+        null,
+        "NULL cho đăng nhập thất bại hoặc tác vụ hệ thống"
+      ],
+      [
+        "EventId",
+        "BIGINT",
+        true,
+        null,
+        "Ngữ cảnh sự kiện khi có"
+      ],
+      [
+        "Action",
+        "NVARCHAR(80)",
+        false,
+        null,
+        "Ví dụ CheckInRejected, RoleChanged"
+      ],
+      [
+        "Outcome",
+        "NVARCHAR(20)",
+        false,
+        null,
+        "Success/Rejected/Failure"
+      ],
+      [
+        "CorrelationId",
+        "UNIQUEIDENTIFIER",
+        false,
+        "NEWID()",
+        "Liên kết thao tác UI và transaction"
+      ],
+      [
+        "EntityId",
+        "BIGINT",
+        true,
+        null,
+        "ID đối tượng, không phải FK vì đa loại; Action xác định loại"
+      ],
+      [
+        "ReasonCode",
+        "NVARCHAR(60)",
+        false,
+        null,
+        "Mã lỗi, tuyệt đối không log password/token"
+      ]
+    ],
+    "constraints": [
+      "CONSTRAINT FK_AuditLogs_Actor FOREIGN KEY (ActorId) REFERENCES dbo.Users(UserId)",
+      "CONSTRAINT FK_AuditLogs_Event FOREIGN KEY (EventId) REFERENCES dbo.Events(EventId)",
+      "CONSTRAINT CK_AuditLogs_Outcome CHECK (Outcome IN (N'Success',N'Rejected',N'Failure'))"
+    ],
+    "indexes": [
+      [
+        "IX_AuditLogs_Correlation",
+        "CorrelationId",
+        ""
+      ],
+      [
+        "IX_AuditLogs_Event_Time",
+        "EventId, CreatedAt",
+        ""
+      ]
+    ],
+    "purpose": "Nhật ký bảo mật; append-only trong GD2"
+  }
+}

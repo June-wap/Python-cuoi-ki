@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "executed_at": "2026-11-16T23:15:41+07:00",
+  "schema": {
+    "status": "PASS",
+    "core_tables": 11,
+    "extension_tables": 3,
+    "migration": "001_event_catalogs"
+  },
+  "required_documents": 8,
+  "secret_scan": {
+    "status": "PASS",
+    "files_checked": 103,
+    "secrets_found": false
+  },
+  "driver": "ODBC Driver 18 for SQL Server",
+  "database": "EventTicketManagementDB"
+}

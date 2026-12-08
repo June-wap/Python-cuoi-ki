@@ -1,0 +1,35 @@
+flowchart LR
+    A[Administrator] --> U1([UC-01 Login])
+    O[Organizer] --> U1
+    P[Participant] --> U1
+    A --> U2([UC-02 Logout])
+    O --> U2
+    P --> U2
+    A --> U3([UC-03 Search events])
+    O --> U3
+    P --> U3
+    A --> U4([UC-04 Manage events])
+    O --> U4
+    A --> U5([UC-05 Manage ticket types])
+    O --> U5
+    P --> U6([UC-06 Register])
+    A --> U7([UC-07 View or cancel registration])
+    O --> U7
+    P --> U7
+    U6 --> U8([UC-08 Issue tickets])
+    A --> U9([UC-09 View QR and export PDF])
+    O --> U9
+    P --> U9
+    A --> U10([UC-10 Check in])
+    O --> U10
+    A --> U11([UC-11 Confirm payment])
+    U11 --> U8
+    A --> U12([UC-12 Refund and cancel])
+    A --> U13([UC-13 Reports])
+    O --> U13
+    A --> U14([UC-14 Own attendance history])
+    O --> U14
+    P --> U14
+    A --> U15([UC-15 Manage users and assignments])
+    O --> PROFILE([UC-15 Own profile only])
+    P --> PROFILE

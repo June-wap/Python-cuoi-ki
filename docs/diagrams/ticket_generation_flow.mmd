@@ -1,0 +1,18 @@
+flowchart TD
+    A[Confirmation transaction holds event lock] --> B{Free or full Paid and Confirmed?}
+    B -- No --> X[Rollback confirmation]
+    B -- Yes --> C[Read immutable registration details]
+    C --> D[Find missing ordinal slots]
+    D --> E{Any missing slot?}
+    E -- No --> J[Commit with confirmation and history]
+    E -- Yes --> F[Generate UUID code and random 32 byte token]
+    F --> G[Hash raw token bytes with SHA-256]
+    G --> H[Insert Active ticket with unique detail ordinal]
+    H -- Success --> D
+    H -- Unique code or hash collision --> F
+    H -- Other error --> X
+    J --> K[Return raw token once in memory]
+    K --> L[Render QR and optional PDF outside transaction]
+    L --> M{Export succeeds?}
+    M -- No --> N[Retry export or rotate later with warning]
+    M -- Yes --> O[Show ticket]
